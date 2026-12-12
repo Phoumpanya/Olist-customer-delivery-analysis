@@ -2,6 +2,8 @@
 
 Customer and delivery analysis of Olist Brazilian e-commerce data, using MySQL, Python and Looker Studio.
 
+[One-page case study (PDF)](case_study/Olist_Case_study.pdf)
+
 # Key findings
 
 ## Business question
