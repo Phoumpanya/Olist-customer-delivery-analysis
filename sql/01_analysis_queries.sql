@@ -1,3 +1,7 @@
+-- Olist customer and delivery analysis (Mysql)
+-- Run sql/00_setup.sql first
+-- Tables: orders_clean, order_items_clean, customers_clean, reviews_clean, payments_clean, products_clean
+
 -- Q1: How did orders and revenue change month by month?
 
 -- Fix : the first version of Q1 doesn't has order_status filter.
@@ -41,7 +45,7 @@ SELECT ROUND(AVG(days_late),1) AS avg_days_late,
        ROUND(MAX(days_late),1) AS max_days_late
 FROM orders_clean 
 WHERE delivery_status = 'late';
--- Finding : avg_days_late is 9.6%, max_days_late is 189 days
+-- Finding : avg_days_late is 9.6days, max_days_late is 189 days
 
 -- How is the lateness spread?
 SELECT CASE 
@@ -82,8 +86,7 @@ Not delivered: average score 1.75, from 2,843 reviews.
 So late order get lower review scores than on time order, and Not delivered has lowest review score
 */
 
--- Q 4AB
--- Q 4A: how many days ago did each person last buy? 
+-- Q4a and Q4b: recency, frequency and monetary value of each customer (top 10 spenders). 
 SELECT c.customer_unique_id AS Customer_unique_id,
        DATEDIFF((SELECT MAX(order_purchase_timestamp) FROM orders_clean),
                 MAX(o.order_purchase_timestamp)) AS recency_days,
@@ -97,19 +100,6 @@ GROUP BY c.customer_unique_id
 ORDER BY monetary DESC
 LIMIT 10;
 
--- Q 4B
-SELECT c.customer_unique_id AS Customer_unique_id,
-       DATEDIFF((SELECT MAX(order_purchase_timestamp) FROM orders_clean),
-                MAX(o.order_purchase_timestamp)) AS recency_days,
-       COUNT(DISTINCT o.order_id) AS frequency,
-       ROUND(SUM(i.price),2) AS monetary
-FROM customers_clean c
-JOIN orders_clean o ON c.customer_id = o.customer_id 
-JOIN order_items_clean i ON o.order_id = i.order_id 
-WHERE o.order_status NOT IN ('canceled', 'unavailable')
-GROUP BY c.customer_unique_id 
-ORDER BY monetary DESC
-LIMIT 10;
 /*
  Finding: 
         - 9 of the top 10 spender bought only one time
@@ -207,6 +197,9 @@ ORDER BY revenue DESC;
        - Most revenue come from customers who buy only one time. Only 5.6% come from repeat buyer, so few customer come back
        - Big spender, long ago (13,946 customers, 28.8% of revenue) bought once and did not return
        - Big spender, recent (14,741 customers, 29.2%) are the best forup to keep. Olist should doing something for them to comeback again.
+
+    -- Note: Python gives slightly different group sizes (for example 14,010 vs 13,946) 
+             because ties are split differently.
  */
 
 -- Q5a : Which sates have the slowest delivery?
@@ -227,7 +220,7 @@ ORDER BY late_orders  DESC;
          - The slowest state are RR, AP, AM is about(26 - 29 days), but they have very less orders (41-145)
          - Slow does not mean late. These state still have low late rates.
          - The highest late rate are in MA(19.67%) and AL(23.93%).
-         - SP has the most late orders like 2,387orders but a late rate just 5.89%. RJ is second has 1,664 late orders with a high late rate by 13,47%, so it will affect many customers.
+         - SP has the most late orders like 2,387orders but a late rate just 5.89%. RJ is second has 1,664 late orders with a high late rate by 13.47%, so it will affect many customers.
          - SP is the fastest delivery just around 8.8 days and has the most orders 40,495 orders.
          Meaning:
                 - Olist should fix late delivery in RJ first, because it has many orders and high late rate.
@@ -256,7 +249,7 @@ ORDER BY late_orders DESC;
  Finding: 
          - The most late orders come from the biggest categories: cama_mesa_banho has 811 late orders, beleza_saude has 776 and esporte_lazer has 584.
            Their late rate(7.76% to 8.97%) is close to overall rate 
-         - movies_escritorio (office furniture) is the slowest delivery around 20.6days, but its late rate is normal 9.17%
+         - moveis_escritorio (office furniture) is the slowest delivery around 20.6days, but its late rate is normal 9.17%
          - The hihest late rates are in small categories: audio (12.93%, with 348orders) and fashion_underwear_e_moda_praia (12.82%, with 117orders)
          Meaning:
                 - So from Q5a, Late delivery depends more on the customer's state than on the product category
