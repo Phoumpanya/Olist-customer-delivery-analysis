@@ -18,7 +18,7 @@ ORDER BY month;
 /*
 Finding
         + Orders
-         - 2016: 2016 has order only 3 months(September, October and December). There are no order in November. Orders peak is 324 in october
+         - 2016: 2016 has order only 3 months(September, October and December). There are no order in November. Orders peak is 290 in october
          - 2017: This year is a peak year because the order growth up than 2016, Orders grew from 787 in January 2017 to 7,421 in November 2017.
          - 2018: From january to august 2018 the order stay between about 6000 and 7300 orders and than growth slows down
         + Revenue: 
