@@ -55,6 +55,18 @@ Page 1: Delivery performance
 page 2: Which customer should Olist keep?
 <img width="898" height="670" alt="Screenshot 2569-12-09 at 14 50 19" src="https://github.com/user-attachments/assets/345a4f2c-6c12-4fd2-8f7d-3cd82a39d450" />
 
+## Excel workbook
+
+File: [Olist_KPI_Workbook.xlsx](Excel/Olist_KPI_Workbook.xlsx)
+Report (PDF): [Olist_KPI_Workbook.pdf](Excel/Olist_KPI_Workbook.pdf)
+
+- Monthly Sales: orders, revenue, AOV, growth %, target status
+- Customer Segments: customers, revenue, share %, lookup table
+- Pivot: orders and revenue by month
+- Report: KPIs, charts, key insights
+
+Note: The workbook uses Jan 2017 – Aug 2018 (97,905 orders). The full data has 98,199 orders. The difference is 2016 and Sep 2018 becasue it has less order.
+
 ## Tools used- MySQL and DBeaver: 
 
 - loaded the clean data, answered 6 business questions, and scored customers with RFM.
